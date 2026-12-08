@@ -52,7 +52,7 @@ export default function ProjectCaseStudy({ project, onClose, onRestoreFocus }: {
         </section>
 
         <section className="case-section" aria-labelledby="case-architecture">
-          <h2 id="case-architecture">Architecture</h2>
+          <h2 id="case-architecture">How it works</h2>
           <p>{study.decision}</p>
           <ol className="case-flow">{study.architecture.map(step => <li key={step.name}><h3>{step.name}</h3><p>{step.detail}</p></li>)}</ol>
         </section>
@@ -63,7 +63,7 @@ export default function ProjectCaseStudy({ project, onClose, onRestoreFocus }: {
         </section>
 
         <section className="case-section" aria-labelledby="case-scope">
-          <h2 id="case-scope">Scope</h2>
+          <h2 id="case-scope">What’s real</h2>
           <p>{study.evidence}</p>
           <p>{study.scope}</p>
         </section>
