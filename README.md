@@ -24,7 +24,7 @@ Pushing to `master` builds and publishes to GitHub Pages.
 | Pages, tabs and their paths | `client/src/lib/pages.ts`, `client/src/components/Site.tsx` |
 | Pixel background (shapes, density, colours) | `client/src/components/PixelField.tsx` |
 | Jobs | `client/src/content/experience.ts` |
-| Project cards (cover, award, which are featured) | `client/src/content/onepage.ts` |
+| Project cards (cover, award, which personal ones are featured); a project named in `hackathons` shows on Hackathons, not Projects | `client/src/content/onepage.ts` |
 | Hackathons, education, top photos | `client/src/content/onepage.ts` |
 | Project write-ups | `client/src/content/caseStudies.ts` |
 | Project year, stack, links | `client/src/content/projectMetadata.json` |

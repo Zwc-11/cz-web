@@ -1,10 +1,11 @@
 import { caseStudies } from '../../content/caseStudies'
-import { projectCards } from '../../content/onepage'
+import { personalProjects } from '../../content/onepage'
 import { IconTrophy } from '../icons'
 import { CoverArt, PageTitle, Section, useCaseLink } from '../parts'
 
-const featured = projectCards.filter(p => p.featured)
-const more = projectCards.filter(p => !p.featured)
+// Personal projects only; hackathon projects are on the Hackathons page.
+const featured = personalProjects.filter(p => p.featured)
+const more = personalProjects.filter(p => !p.featured)
 
 export function ProjectsPage() {
   const caseLink = useCaseLink()

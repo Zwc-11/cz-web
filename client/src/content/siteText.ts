@@ -4,7 +4,7 @@
 import metadata from './projectMetadata.json'
 import { caseStudies } from './caseStudies'
 import { experience } from './experience'
-import { education, hackathons, projectCards } from './onepage'
+import { education, hackathonProjects, personalProjects } from './onepage'
 import { profile } from './profile'
 
 const site = 'https://caesarzhou.com'
@@ -20,9 +20,9 @@ export function siteMarkdown(): string {
     '## Experience', '',
     ...experience.map(r => `- ${r.org}, ${r.role} (${r.period}): ${r.highlight}`), '',
     '## Projects', '',
-    ...projectCards.map(p => `- [${p.name}](${caseUrl(p.id)}) (${p.date}${p.award ? `, ${p.award}` : ''}): ${caseStudies[p.id].overview}`), '',
+    ...personalProjects.map(p => `- [${p.name}](${caseUrl(p.id)}) (${p.date}${p.award ? `, ${p.award}` : ''}): ${caseStudies[p.id].overview}`), '',
     '## Hackathons', '',
-    ...hackathons.map(h => `- ${h.name} (${h.date}): ${h.project}${h.award ? `, ${h.award}` : ''}`), '',
+    ...hackathonProjects.map(({ hackathon: h, card: p }) => `- ${h.name} (${h.date}): [${p.name}](${caseUrl(p.id)})${h.award ? `, ${h.award}` : ''}. ${caseStudies[p.id].overview}`), '',
     '## Education', '',
     `- ${education.school}, ${education.program} (${education.period})`,
     `- ${education.award.title} (${education.award.date})`, '',
@@ -44,8 +44,8 @@ export function siteHtml(): string {
   return `<main class="static-site"><h1>Caesar Zhou</h1><p>${esc(intro)}</p>`
     + `<p><a href="mailto:${profile.email}">${profile.email}</a> · ${profile.socials.map(s => `<a href="${s.href}">${s.label}</a>`).join(' · ')}</p>`
     + `<h2>Experience</h2><ul>${experience.map(r => li(`<strong>${esc(r.org)}</strong>, ${esc(r.role)} (${r.period}). ${esc(r.highlight)}`)).join('')}</ul>`
-    + `<h2>Projects</h2><ul>${projectCards.map(p => li(`<a href="?project=${p.id}">${esc(p.name)}</a>${p.award ? ` (${esc(p.award)})` : ''}: ${esc(caseStudies[p.id].overview)}`)).join('')}</ul>`
-    + `<h2>Hackathons</h2><ul>${hackathons.map(h => li(`${esc(h.name)}: ${esc(h.project)}${h.award ? `, ${esc(h.award)}` : ''}`)).join('')}</ul>`
+    + `<h2>Projects</h2><ul>${personalProjects.map(p => li(`<a href="?project=${p.id}">${esc(p.name)}</a>${p.award ? ` (${esc(p.award)})` : ''}: ${esc(caseStudies[p.id].overview)}`)).join('')}</ul>`
+    + `<h2>Hackathons</h2><ul>${hackathonProjects.map(({ hackathon: h, card: p }) => li(`${esc(h.name)}: <a href="?project=${p.id}">${esc(p.name)}</a>${h.award ? ` (${esc(h.award)})` : ''}: ${esc(caseStudies[p.id].overview)}`)).join('')}</ul>`
     + `<h2>Education</h2><ul>${li(`${esc(education.school)}, ${esc(education.program)}`)}${li(esc(education.award.title))}</ul>`
     + `<p><a href="llms.txt">Full text with every case study</a></p></main>`
 }

@@ -36,18 +36,18 @@ export type ProjectCard = {
   date: string
   cover: Cover
   award?: string // shown on the cover
-  featured?: boolean // shown on the homepage; every card keeps its case study
+  featured?: boolean // personal projects only: a card on Projects; the rest are rows under More
 }
 
 // Newest first. Same-month entries are ordered by when work started (first repository
 // commit); scripts/project-navigation.test.mjs checks the order.
 export const projectCards: ProjectCard[] = [
   {
-    id: 'kairos', name: 'Kairos', date: 'Dec 2026', award: 'Arctic Express Top 50', featured: true,
+    id: 'kairos', name: 'Kairos', date: 'Dec 2026', award: 'Arctic Express Top 50',
     cover: { kind: 'video', src: 'projects/media/kairos-cover.mp4', webm: 'projects/media/kairos-cover.webm', poster: 'projects/media/kairos-cover.jpg' },
   },
   {
-    id: 'all-clear', name: 'All Clear', date: 'Nov 2026', featured: true,
+    id: 'all-clear', name: 'All Clear', date: 'Nov 2026',
     cover: { kind: 'video', src: 'projects/media/all-clear-cover.mp4', webm: 'projects/media/all-clear-cover.webm', poster: 'projects/media/all-clear-cover.jpg' },
   },
   {
@@ -59,15 +59,15 @@ export const projectCards: ProjectCard[] = [
     cover: { kind: 'video', src: 'projects/media/marketimmune-cover.mp4', webm: 'projects/media/marketimmune-cover.webm', poster: 'projects/media/marketimmune-cover.jpg' },
   },
   {
-    id: 'sproutpass', name: 'SproutPass', date: 'Oct 2026', award: 'Visa Challenge Winner', featured: true,
+    id: 'sproutpass', name: 'SproutPass', date: 'Oct 2026', award: 'Visa Challenge Winner',
     cover: { kind: 'photo', src: 'projects/media/sproutpass-cover-thumb.jpg', position: '50% 50%' },
   },
   {
-    id: 'takeone', name: 'TakeOne', date: 'Sep 2026', award: 'Hack the North Finalist', featured: true,
+    id: 'takeone', name: 'TakeOne', date: 'Sep 2026', award: 'Hack the North Finalist',
     cover: { kind: 'photo', src: 'takeone/rig-ring.jpg', position: '50% 0%' },
   },
   {
-    id: 'hindsight', name: 'Hindsight', date: 'Jun 2026',
+    id: 'hindsight', name: 'Hindsight', date: 'Jun 2026', featured: true,
     cover: { kind: 'framed', src: 'projects/media/hindsight-tearsheet.png', from: '#3b2a12', to: '#c98a2e' },
   },
   {
@@ -75,7 +75,7 @@ export const projectCards: ProjectCard[] = [
     cover: { kind: 'framed', src: 'projects/agentreplay-calendar.png', from: '#0f2a46', to: '#3f8ee0' },
   },
   {
-    id: 'murmur', name: 'Murmur', date: 'May 2026',
+    id: 'murmur', name: 'Murmur', date: 'May 2026', featured: true,
     cover: { kind: 'framed', src: 'projects/murmur-trace-viewer.png', from: '#21183f', to: '#7a5cd6' },
   },
   {
@@ -103,6 +103,12 @@ export const projectCards: ProjectCard[] = [
     cover: { kind: 'photo', src: 'projects/media/biotron-demo.jpg', position: '50% 50%' },
   },
 ]
+
+// Projects shows personal work only. Every project built at a hackathon is a card on
+// Hackathons instead, under its event, in the order of the hackathons list.
+const hackathonIds = new Set(hackathons.map(h => h.projectId))
+export const personalProjects = projectCards.filter(p => !hackathonIds.has(p.id))
+export const hackathonProjects = hackathons.map(hackathon => ({ hackathon, card: projectCards.find(p => p.id === hackathon.projectId)! }))
 
 // Hack the North 2026 photos for the carousel under the intro.
 export type Slide = { src: string; alt: string }

@@ -37,6 +37,16 @@ test('every project has metadata, a card and a complete case study', async () =>
   assert.ok(projectOrder.includes(education.award.projectId))
 })
 
+test('Projects shows personal work only; every hackathon project is a card on Hackathons', async () => {
+  const { projectCards, hackathons, personalProjects, hackathonProjects } = await import('../client/src/content/onepage.ts')
+  const onHackathons = hackathonProjects.map(({ card }) => card?.id)
+  assert.equal(hackathonProjects.length, hackathons.length)
+  for (const id of onHackathons) assert.ok(id, 'A hackathon has no project card')
+  for (const p of personalProjects) assert.ok(!onHackathons.includes(p.id), `${p.name} is on both pages`)
+  assert.deepEqual([...personalProjects.map(p => p.id), ...onHackathons].sort(), projectCards.map(p => p.id).sort())
+  assert.equal(personalProjects.filter(p => p.featured).length % 2, 0, 'Featured personal cards should fill the two-column grid')
+})
+
 test('project cards are newest first', async () => {
   const { projectCards } = await import('../client/src/content/onepage.ts')
   const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']

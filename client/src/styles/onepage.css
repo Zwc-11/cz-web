@@ -100,6 +100,12 @@
 .op-card-body { display: grid; gap: 2px; padding: 12px 16px 16px; }
 .op-card-title { color: var(--fg); font-size: 16px; font-weight: 600; letter-spacing: -.01em; }
 .op-card-text { color: var(--muted); font-size: 14px; line-height: 1.5; }
+/* Hackathon cards: the event, its logo and date above the project's name. */
+.op-card-event { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; color: var(--muted); font-size: 13px; line-height: 20px; }
+.op-card-event-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.op-logo-sm { flex: none; width: 20px; height: 20px; }
+.op-logo-sm img { padding: 2px; }
+.op-logo-sm.op-logo-mark { font-size: 8.5px; letter-spacing: 0; }
 
 /* ----------------------------------------------------------- footer */
 .op-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; margin-top: 96px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--faint); font-size: 13px; }

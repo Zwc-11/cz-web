@@ -53,10 +53,12 @@ export function Section({ id, title, children }: { id: string; title: string; ch
   </section>
 }
 
-export function Logo({ src, mark }: { src?: string; mark?: { text: string; bg: string; fg: string } }) {
-  if (src) return <span className="op-logo"><img src={asset(src)} alt="" width={36} height={36} loading="lazy" /></span>
-  if (mark) return <span className="op-logo op-logo-mark" aria-hidden="true" style={{ background: mark.bg, color: mark.fg }}>{mark.text}</span>
-  return <span className="op-logo op-logo-empty" aria-hidden="true" />
+export function Logo({ src, mark, small }: { src?: string; mark?: { text: string; bg: string; fg: string }; small?: boolean }) {
+  const size = small ? 20 : 36
+  const cls = small ? 'op-logo op-logo-sm' : 'op-logo'
+  if (src) return <span className={cls}><img src={asset(src)} alt="" width={size} height={size} loading="lazy" /></span>
+  if (mark) return <span className={`${cls} op-logo-mark`} aria-hidden="true" style={{ background: mark.bg, color: mark.fg }}>{mark.text}</span>
+  return <span className={`${cls} op-logo-empty`} aria-hidden="true" />
 }
 
 export function CoverArt({ cover, name }: { cover: Cover; name: string }) {
