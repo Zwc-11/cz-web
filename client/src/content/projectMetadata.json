@@ -1,6 +1,36 @@
 {
   "projects": [
     {
+      "id": "kairos",
+      "name": "Kairos",
+      "category": "AI & agents",
+      "year": "2026",
+      "tags": [
+        "TypeScript",
+        "Next.js",
+        "Express",
+        "MongoDB",
+        "Keenable",
+        "CREEM",
+        "Verda",
+        "Higgsfield",
+        "Vercel",
+        "SwiftUI"
+      ],
+      "links": [
+        {
+          "label": "Live project",
+          "href": "https://kairos-agency-gamma.vercel.app"
+        },
+        {
+          "label": "Source code",
+          "href": "https://github.com/subodh-thallada/arctic-express-hackathon"
+        }
+      ],
+      "event": "Arctic Express Hackathon, Espoo 2026",
+      "award": "Top 50"
+    },
+    {
       "id": "all-clear",
       "name": "All Clear",
       "category": "AI & agents",

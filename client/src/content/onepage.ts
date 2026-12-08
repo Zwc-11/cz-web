@@ -14,6 +14,7 @@ export type Hackathon = {
 
 // Newest first.
 export const hackathons: Hackathon[] = [
+  { id: 'arctic-express-2026', name: 'Arctic Express 2026', date: 'Dec 2026', mark: { text: 'AE', bg: '#0f4c75', fg: '#ffffff' }, project: 'Kairos', projectId: 'kairos', award: 'Top 50' },
   { id: 'mongodb-toronto-2026', name: 'MongoDB Agents in Context', date: 'Nov 2026', mark: { text: 'DB', bg: '#00684a', fg: '#ffffff' }, project: 'All Clear', projectId: 'all-clear' },
   { id: 'lahacks-ai-2026', name: 'LA Hacks 2026', date: 'Oct 2026', icon: 'logos/lahacks.png', project: 'SproutPass', projectId: 'sproutpass', award: 'Visa Challenge Winner' },
   { id: 'htn-2026', name: 'Hack the North 2026', date: 'Sep 2026', icon: 'logos/htn.png', project: 'TakeOne', projectId: 'takeone', award: 'Top-scoring finalist' },
@@ -41,6 +42,10 @@ export type ProjectCard = {
 // Newest first. Same-month entries are ordered by when work started (first repository
 // commit); scripts/project-navigation.test.mjs checks the order.
 export const projectCards: ProjectCard[] = [
+  {
+    id: 'kairos', name: 'Kairos', date: 'Dec 2026', award: 'Arctic Express Top 50', featured: true,
+    cover: { kind: 'video', src: 'projects/media/kairos-cover.mp4', webm: 'projects/media/kairos-cover.webm', poster: 'projects/media/kairos-cover.jpg' },
+  },
   {
     id: 'all-clear', name: 'All Clear', date: 'Nov 2026', featured: true,
     cover: { kind: 'video', src: 'projects/media/all-clear-cover.mp4', webm: 'projects/media/all-clear-cover.webm', poster: 'projects/media/all-clear-cover.jpg' },
@@ -70,7 +75,7 @@ export const projectCards: ProjectCard[] = [
     cover: { kind: 'framed', src: 'projects/agentreplay-calendar.png', from: '#0f2a46', to: '#3f8ee0' },
   },
   {
-    id: 'murmur', name: 'Murmur', date: 'May 2026', featured: true,
+    id: 'murmur', name: 'Murmur', date: 'May 2026',
     cover: { kind: 'framed', src: 'projects/murmur-trace-viewer.png', from: '#21183f', to: '#7a5cd6' },
   },
   {

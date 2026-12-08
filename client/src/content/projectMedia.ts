@@ -14,6 +14,12 @@ const screenshot = (src: string, alt: string, source: string, caption = 'Screens
 
 // Real project media only. Source and acquisition notes: docs/project-image-sources.md.
 export const projectMedia: Record<string, ProjectImage[]> = {
+  kairos: [
+    {src:'projects/media/kairos-research.jpg',alt:'Kairos canvas after reading keenable.ai: company card, Keenable findings, three monitors and the live log of Keenable calls',caption:'Keenable reads the site and its market: findings, monitors and every call in the live log. Sample replay.',source:'https://github.com/subodh-thallada/arctic-express-hackathon',sourceLabel:'Repository',fit:'contain'},
+    {src:'projects/media/kairos-hot.jpg',alt:'Kairos trending panel with the Google Custom Search API trend at 87, over the 80 line, wired to Generation',caption:'A monitor fires, the trend passes 80 and Kairos starts a video.',source:'https://github.com/subodh-thallada/arctic-express-hackathon',sourceLabel:'Repository',fit:'contain'},
+    {src:'projects/media/kairos-ready.jpg',alt:'Kairos asking “Post this video?” with Reject and Approve beside the finished vertical video',caption:'The video waits for one yes. Rejecting costs nothing.',source:'https://github.com/subodh-thallada/arctic-express-hackathon',sourceLabel:'Repository',fit:'contain'},
+    {src:'projects/media/kairos-posted.jpg',alt:'Kairos after Approve: the video posted to LinkedIn, Instagram set for next week and the plan down to 2 credits',caption:'After Approve, in the replay: posted to LinkedIn, Instagram held until next week, one credit spent.',source:'https://github.com/subodh-thallada/arctic-express-hackathon',sourceLabel:'Repository',fit:'contain'},
+  ],
   'all-clear': [
     {src:'projects/media/all-clear-refused.jpg',alt:'All Clear workflow screen: Atlas refuses Harbour Market’s count of 60 tins against 40 shipped, with the write error beside the call transcript',caption:'Atlas refuses a count of 60 against 40 shipped; the agent reads both numbers back. Scripted demo run.',source:'https://github.com/subodh-thallada/all-clear',sourceLabel:'Repository',fit:'contain'},
     {src:'projects/media/all-clear-kill.jpg',alt:'All Clear screen with a worker killed mid-call and its lease running out',caption:'A worker is killed mid-call. Nobody renews its lease.',source:'https://github.com/subodh-thallada/all-clear',sourceLabel:'Repository',fit:'contain'},
@@ -77,6 +83,11 @@ export const projectMedia: Record<string, ProjectImage[]> = {
 // Short demo videos shown above the gallery in a case study.
 export type ProjectVideo = { src: string; webm?: string; poster: string; caption: string; source: string }
 export const projectVideos: Record<string, ProjectVideo> = {
+  kairos: {
+    src: 'projects/media/kairos-demo.mp4', webm: 'projects/media/kairos-demo.webm', poster: 'projects/media/kairos-ready.jpg',
+    caption: '37-second run of the app’s sample replay for keenable.ai: the site read, the market watched, a trend past 80, the video made and approved.',
+    source: 'https://github.com/subodh-thallada/arctic-express-hackathon',
+  },
   'all-clear': {
     src: 'projects/media/all-clear-demo.mp4', webm: 'projects/media/all-clear-demo.webm', poster: 'projects/media/all-clear-refused.jpg',
     caption: '40-second run of the workflow screen’s scripted demo: a refused count, a worker killed and taken over, two order-system repairs, and the close refused.',

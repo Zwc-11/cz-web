@@ -13,6 +13,20 @@ export type CaseStudy = {
 // the shared system; they do not assign unverified individual ownership.
 // Evidence and prototype boundaries were checked against public repositories.
 export const caseStudies: Record<string, CaseStudy> = {
+  kairos: {
+    ownership: 'Team project · built in one day',
+    overview: 'An AI marketing agency that watches a startup’s market, makes the video when a trend gets hot, and charges only for a yes.',
+    contribution: 'Our team built Kairos in one day at the Arctic Express hackathon. Paste a website and Keenable Search and Fetch build the company card: what it sells, competitors, audience and voice. Keenable Monitors then watch the sources that matter. Each trend gets a score out of 100, and one that passes 80 gets a short Higgsfield video plus LinkedIn and X drafts written by models on Verda. Accepting a draft spends CREEM credits; rejecting it is free. The agency runs as one Vercel function on a 10-minute cron tick, and a macOS notch app opens only when a video needs a yes.',
+    decision: 'Charge for the yes, not the output. Watching and drafting cost the customer nothing; credits move only on Accept, and the debit is idempotent, so a retried click never charges twice.',
+    evidence: 'On Dec 3 the deployed agency onboarded cal.com and creem.io through Keenable, scored trends at 80 and 83, rendered a Wan 3.0 clip on Higgsfield, and debited credits from a CREEM test store on Approve. The repository’s 253 unit tests pass without keys or network. The video is the app’s built-in sample replay for keenable.ai, recorded locally; no API was called.',
+    scope: 'Built at the Arctic Express Ground Hack (NS27, Iterate and Aaltoes) in Espoo, Finland, on Dec 3, 2026, on the Keenable × CREEM main track; the team made the top 50. Real: Keenable Search, Fetch and Monitors, the Verda models, Higgsfield renders, CREEM credits in test mode and the Vercel deployment. Not built yet: posting straight to the networks (Kairos hands over share links), plan prices, and learning from how posts performed. The replay’s trends, heat levels and Keenable calls are the team’s sample data.',
+    architecture: [{name:'Read',detail:'Keenable Search + Fetch → company card'},{name:'Watch',detail:'Keenable Monitors, 10-minute tick'},{name:'Make',detail:'Score ≥ 80 → Verda drafts + Higgsfield clip'},{name:'Charge',detail:'CREEM credits on Accept only'}],
+    decisions: [
+      {title:'A score you can take apart',detail:'Each trend’s score is four parts: independent sources up to 40, recency up to 30, movement between Kairos’s own readings up to 20, fit to the company up to 10. Under 50 is declined with the reason shown; 80 and over is “act now”, the only kind Autopilot may take.'},
+      {title:'Videos cost money, so they wait',detail:'Clips render on Higgsfield’s Wan 3.0 at 480p for 4 seconds, about $0.15 each, under a daily cap. Packs that score 80 or more render at once; the rest render only after the yes, so a rejected draft costs nothing.'},
+      {title:'One function and a cron, not a server',detail:'The agency moved off a Boat VM onto Vercel the same day. The scheduler became a route that GitHub Actions calls every 10 minutes, live streams resume from the last event ID, and a scan holds a lease row so two instances never scan one company at once.'},
+    ],
+  },
   'all-clear': {
     ownership: 'Team project · built in one day',
     overview: 'A recall agent that calls stores until every recalled tin is off the shelf, with MongoDB as the referee.',
@@ -193,4 +207,4 @@ export const caseStudies: Record<string, CaseStudy> = {
 }
 
 // Newest first; projectCards and projectMetadata.json follow the same order.
-export const projectOrder = ['all-clear', 'daycube', 'marketimmune', 'sproutpass', 'takeone', 'hindsight', 'agentreplay', 'murmur', 'chaoswing', 'autodump', 'baymax-bot', 'quant-portfolio', 'xrsze', 'jamhacks8']
+export const projectOrder = ['kairos', 'all-clear', 'daycube', 'marketimmune', 'sproutpass', 'takeone', 'hindsight', 'agentreplay', 'murmur', 'chaoswing', 'autodump', 'baymax-bot', 'quant-portfolio', 'xrsze', 'jamhacks8']
