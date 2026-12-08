@@ -31,6 +31,11 @@
   .dock-item { width: 36px !important; height: 36px !important; }
   .dock-tooltip { display: none; }
 }
-@media (max-width: 370px) {
+/* The background is hidden without margins, so its pause button is too; the
+   search button needs a keyboard more than a phone does. */
+@media (max-width: 883px) { .dock-item[data-id="motion"] { display: none; } }
+@media (max-width: 540px) { .dock-item[data-id="search"] { display: none; } }
+/* Ten 36px targets need about 390px; Devpost stays in the Home links and ⌘K. */
+@media (max-width: 420px) {
   .dock-item[aria-label="Devpost"] { display: none; }
 }

@@ -13,6 +13,32 @@ export type Hackathon = {
 }
 
 // Newest first.
+import type { IconName } from '../lib/pixelIcons'
+
+/** The Home page's live line: Toronto time and where I probably am. */
+export const now = {
+  place: 'Toronto',
+  timeZone: 'America/Toronto',
+  // Weekday 9 to 5 says "work" until this date, then "afterJob".
+  dayJob: { name: 'ecobee', until: '2026-12-31' },
+  status: {
+    work: 'Probably at ecobee.',
+    afterJob: 'Probably building TakeOne.',
+    evening: 'Probably building TakeOne.',
+    weekend: 'Probably building TakeOne, or at a hackathon.',
+    night: 'Probably asleep. Or still building TakeOne.',
+  },
+}
+
+/** Home's "Off the clock" lines; hovering one wakes its pixel icon in the margin. */
+export const offClock: { icon: IconName; text: string }[] = [
+  { icon: 'arm', text: 'After hours I build robots that hold cameras.' },
+  { icon: 'robot', text: 'I used to coach FRC and VEX robotics teams.' },
+  { icon: 'camera', text: 'I make TikToks about self-improvement.' },
+  { icon: 'candles', text: 'I read order flow for fun, mostly Hyperliquid and prediction markets.' },
+  { icon: 'terminal', text: 'I did competitive programming.' },
+]
+
 export const hackathons: Hackathon[] = [
   { id: 'arctic-express-2026', name: 'Arctic Express 2026', date: 'Dec 2026', mark: { text: 'AE', bg: '#0f4c75', fg: '#ffffff' }, project: 'Kairos', projectId: 'kairos', award: 'Top 50' },
   { id: 'mongodb-toronto-2026', name: 'MongoDB Agents in Context', date: 'Nov 2026', mark: { text: 'DB', bg: '#00684a', fg: '#ffffff' }, project: 'All Clear', projectId: 'all-clear' },

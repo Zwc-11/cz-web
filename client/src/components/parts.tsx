@@ -7,7 +7,7 @@ import { LoopVideo } from './LoopVideo'
 type SiteNav = {
   page: PageId
   navigate: (id: PageId, hash?: string) => void
-  openProject: (id: string) => void
+  openProject: (id: string, from?: HTMLElement | null) => void
 }
 export const SiteNavContext = createContext<SiteNav | null>(null)
 export const useSiteNav = () => useContext(SiteNavContext)!
@@ -24,7 +24,7 @@ export function useCaseLink() {
     onClick: (e: MouseEvent<HTMLAnchorElement>) => {
       if (!isPlainClick(e)) return
       e.preventDefault()
-      openProject(id)
+      openProject(id, e.currentTarget)
     },
   })
 }

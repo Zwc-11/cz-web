@@ -34,6 +34,13 @@
 
 .case-loading { position: fixed; inset: 0; z-index: 70; display: flex; gap: 16px; flex-direction: column; align-items: center; justify-content: center; background: var(--bg); }
 .case-loading button { color: var(--fg); text-decoration: underline; text-underline-offset: 4px; min-height: 44px; }
+/* View transitions (lib/viewTransition): the cover grows into the video. */
+.vt-case .case-study, .vt-page .case-study { animation: none; }
+.vt-case .case-study .case-media { view-transition-name: case-media; }
+::view-transition-group(case-media) { animation-duration: .46s; animation-timing-function: cubic-bezier(.22, .8, .2, 1); }
+::view-transition-old(case-media), ::view-transition-new(case-media) { height: 100%; object-fit: cover; animation-duration: .3s; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .26s; }
+.vt-reduce::view-transition-group(*) { animation-duration: .18s; }
 @keyframes case-enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
 @media (max-width: 620px) {

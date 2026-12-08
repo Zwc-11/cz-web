@@ -52,6 +52,7 @@ function DockIcon({ item, mouseX }: { item: DockItem; mouseX: MotionValue<number
     onBlur: () => setHover(false),
     whileTap: { scale: 0.88 },
     'data-active': item.active || undefined,
+    'data-id': item.id,
   }
   const inner = (
     <>

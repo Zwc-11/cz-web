@@ -107,3 +107,19 @@ export const IconDevpost = (p: P) => (
     <path d="M10 8.5h1.8a3.5 3.5 0 0 1 0 7H10z" />
   </svg>
 )
+export const IconSearch = (p: P) => (
+  <svg {...base(p)}>
+    <circle cx="11" cy="11" r="6.5" />
+    <path d="M20 20l-4.2-4.2" />
+  </svg>
+)
+export const IconPause = (p: P) => (
+  <svg {...base(p)}>
+    <path d="M9 6v12M15 6v12" />
+  </svg>
+)
+export const IconPlay = (p: P) => (
+  <svg {...base(p)}>
+    <path d="M8 5.5v13l10.5-6.5z" />
+  </svg>
+)

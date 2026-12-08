@@ -5,6 +5,7 @@ import { asset } from '../../lib/asset'
 import { AnimatedIntro } from '../AnimatedIntro'
 import { ElementSignature } from '../ElementSignature'
 import { FeatureCarousel } from '../FeatureCarousel'
+import { OffTheClock, TorontoNow } from '../HomeExtras'
 import { IconArrowUpRight, IconCopy, IconGitHub, IconLinkedIn, IconX } from '../icons'
 import { useCaseLink, usePageLink } from '../parts'
 
@@ -25,6 +26,7 @@ export function HomePage({ onCopy, first }: { onCopy: () => void; first: boolean
     <motion.div variants={rise} className="intro-heading"><AnimatedIntro /><ElementSignature /></motion.div>
     <motion.p variants={rise} className="op-lede">I'm a 2B Computer Science &amp; Finance student at the{' '}
       <span className="op-org"><img className="op-org-logo" src={asset(education.logo)} alt="" width={18} height={18} />University of Waterloo</span>.</motion.p>
+    <motion.div variants={rise}><TorontoNow /></motion.div>
     <motion.div variants={rise} className="op-recent">
       <h2 className="op-recent-label">Recently</h2>
       <ul className="op-recent-list">
@@ -46,8 +48,8 @@ export function HomePage({ onCopy, first }: { onCopy: () => void; first: boolean
           <p className="op-recent-sub"><span aria-hidden="true">↳ </span>Visa Challenge Winner, Photon iMessage Runner-Up</p>
         </li>
       </ul>
-      <p className="op-recent-also">I also build robots after hours <span>(and used to coach FRC and VEX teams)</span></p>
     </motion.div>
+    <motion.div variants={rise}><OffTheClock /></motion.div>
     <motion.div variants={rise} className="op-links">
       <button type="button" onClick={onCopy} className="portfolio-link" aria-label={`Copy email address: ${profile.email}`}><IconCopy size={14} />Email</button>
       <a href={profile.socials[0].href} target="_blank" rel="noreferrer noopener" className="portfolio-link"><IconGitHub size={15} />GitHub</a>

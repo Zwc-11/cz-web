@@ -45,6 +45,21 @@
 .op-recent-list { display: grid; gap: 12px; padding: 2px 0 2px 20px; border-left: 3px solid var(--line); color: var(--fg); font-size: clamp(15.5px, 2vw, 17px); line-height: 1.55; }
 .op-recent-sub { margin-top: 2px; color: var(--muted); font-size: 15px; }
 .op-recent-sub .op-org-logo { width: 16px; height: 16px; margin-right: 5px; }
+/* Live Toronto line under the lede. */
+.op-now { display: flex; align-items: center; gap: 9px; margin-top: 10px; color: var(--muted); font-size: 14.5px; outline: none; }
+.op-now time { color: var(--fg); font-variant-numeric: tabular-nums; }
+.op-now-dot { flex: none; width: 6px; height: 6px; background: var(--rec); box-shadow: 0 0 0 3px var(--rec-soft); }
+/* Off the clock: one line per pixel icon in the margin. */
+.op-off { margin-top: 30px; max-width: 620px; }
+.op-off-list { display: grid; gap: 2px; margin-left: -10px; }
+.op-off-list li { display: flex; align-items: center; gap: 14px; padding: 7px 10px; border-radius: 10px; color: var(--fg); font-size: clamp(15.5px, 2vw, 17px); line-height: 1.5; transition: background-color .15s; }
+.op-off-list li:hover { background: color-mix(in srgb, var(--fg) 4%, transparent); }
+.px-slot { display: grid; flex: none; place-items: center; width: 24px; height: 24px; }
+.px-glyph .px-ink { fill: var(--faint); transition: fill .15s; }
+.px-glyph .px-accent { fill: var(--rec); }
+.op-off-list li:hover .px-ink { fill: var(--rec); }
+.op-off-link { color: var(--fg); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 3px; transition: text-decoration-color .15s; }
+.op-off-link:hover { text-decoration-color: currentColor; }
 .op-recent-also { margin-top: 22px; color: var(--fg); font-size: clamp(15.5px, 2vw, 17px); }
 .op-recent-also span { color: var(--muted); }
 

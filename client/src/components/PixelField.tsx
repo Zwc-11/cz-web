@@ -1,4 +1,6 @@
 import { useEffect, useRef } from 'react'
+import { motionPaused, onMotionChange, WAKE_EVENT } from '../lib/motion'
+import { ICON_ORDER, ICONS, type Glyph } from '../lib/pixelIcons'
 
 /**
  * Pixel icons down both margins: small drawings of what the site is about.
@@ -15,8 +17,12 @@ import { useEffect, useRef } from 'react'
  * brightens, the robot smiles, the arm grips, the chip powers up).
  *
  * One canvas at 1×, scaled with image-rendering: pixelated. Only a glyph
- * whose pixels change is redrawn, inside its own box. Hidden when the window has no margins (phones);
- * no idle animation under reduced motion.
+ * whose pixels change is redrawn, inside its own box. Hidden when the window
+ * has no margins (phones). The icons keep idling when the system asks for
+ * reduced motion (they only flip between two frames, and fades become
+ * instant); the dock's pause button stops them. Other parts of the page can
+ * wake an icon by name (`wakeIcon` in lib/motion), as the Home page's
+ * off-the-clock lines do.
  */
 
 const PITCH = 7 // CSS px per cell
@@ -26,68 +32,6 @@ const GAP = 40 // clear space between the column and the first pixels
 const MIN_MARGIN_CELLS = 6
 const FADE_MS = 70
 const SEED = 20260111
-
-type Glyph = { rows: string[]; alt?: string[]; hover?: string[]; on?: number; off?: number }
-
-// '#' ink, 'o' accent, '.' empty. alt: the idle frame (shown `on` ms out
-// of every `on + off`), and the hover frame when no hover frame is given.
-const ICONS: Record<string, Glyph> = {
-  camera: {
-    rows: ['.##...##...', '#..#.#..#..', '#..#.#..#..', '.##...##...', '########...', '#......#..#', '#.o....####', '#......####', '#......#..#', '########...'],
-    alt: ['.##...##...', '#..#.#..#..', '#..#.#..#..', '.##...##...', '########...', '#......#..#', '#......####', '#......####', '#......#..#', '########...'],
-    hover: ['.##...##...', '#..#.#..#..', '#..#.#..#..', '.##...##...', '########...', '#......#..#', '#.o....####', '#......####', '#......#..#', '########...'],
-    on: 900, off: 1100,
-  },
-  robot: {
-    rows: ['....o....', '....#....', '.#######.', '#.......#', '#.##.##.#', '#.##.##.#', '#.......#', '#..###..#', '.#######.', '..#...#..'],
-    alt: ['....o....', '....#....', '.#######.', '#.......#', '#.......#', '#.##.##.#', '#.......#', '#..###..#', '.#######.', '..#...#..'],
-    hover: ['....o....', '....#....', '.#######.', '#.......#', '#.##.##.#', '#.##.##.#', '#.#...#.#', '#..###..#', '.#######.', '..#...#..'],
-    on: 170, off: 3600,
-  },
-  arm: {
-    rows: ['......#.#..', '......#.#..', '.......#...', '......#....', '.....#.....', '..###......', '..#o#......', '..###......', '...#.......', '...#.......', '.#####.....', '#######....'],
-    hover: ['......#o#..', '......###..', '.......#...', '......#....', '.....#.....', '..###......', '..#o#......', '..###......', '...#.......', '...#.......', '.#####.....', '#######....'],
-  },
-  chart: { rows: ['#.........o', '#........#.', '#....#..#..', '#...#.##...', '#..#.......', '#.#........', '#..........', '###########'] },
-  candles: { rows: ['.......#.', '.......#.', '.#....###', '.#....###', '###...###', '###....#.', '###.o....', '.#.ooo...', '...ooo...', '....o....'] },
-  chip: {
-    rows: ['..#.#.#..', '.#######.', '##.....##', '.#.###.#.', '##.#.#.##', '.#.###.#.', '##.....##', '.#######.', '..#.#.#..'],
-    hover: ['..o.o.o..', '.#######.', 'o#.....#o', '.#.###.#.', 'o#.#o#.#o', '.#.###.#.', 'o#.....#o', '.#######.', '..o.o.o..'],
-  },
-  terminal: {
-    rows: ['###########', '#.........#', '#.#.......#', '#..#......#', '#.#..ooo..#', '#.........#', '###########'],
-    alt: ['###########', '#.........#', '#.#.......#', '#..#......#', '#.#.......#', '#.........#', '###########'],
-    on: 560, off: 640,
-  },
-  code: { rows: ['......#....', '..#...#.#..', '.#...#...#.', '#....#....#', '.#..#....#.', '..#.#...#..', '....#......'] },
-  trophy: {
-    rows: ['#########', '#.#####.#', '#.#####.#', '.#.###.#.', '...###...', '....#....', '....#....', '..#####..'],
-    hover: ['#########', '#.##o##.#', '#.#####.#', '.#.###.#.', '...###...', '....#....', '....#....', '..#####..'],
-  },
-  maple: { rows: ['....#....', '...###...', '#..###..#', '##.###.##', '#########', '.#######.', '..#####..', '.#..#..#.', '....#....'] },
-  lamp: {
-    rows: ['....#....', '....#....', '....#....', '...###...', '..#####..', '.#######.', '....o....', '..o.o.o..', '.o..o..o.'],
-    hover: ['....#....', '....#....', '....#....', '...###...', '..#####..', '.#######.', '...ooo...', '.o..o..o.', 'o...o...o'],
-  },
-  coffee: {
-    rows: ['.#...#...', '..#...#..', '.#...#...', '.........', '#######..', '#.....###', '#.....#.#', '#.....###', '.#####...'],
-    alt: ['..#...#..', '.#...#...', '..#...#..', '.........', '#######..', '#.....###', '#.....#.#', '#.....###', '.#####...'],
-    on: 900, off: 900,
-  },
-  gear: { rows: ['...###...', '.#.###.#.', '.#######.', '###...###', '###...###', '###...###', '.#######.', '.#.###.#.', '...###...'] },
-  database: {
-    rows: ['.#######.', '#.......#', '.#######.', '#.......#', '.#######.', '#.......#', '.#######.'],
-    hover: ['.#######.', '#.o.....#', '.#######.', '#.o.....#', '.#######.', '#.o.....#', '.#######.'],
-  },
-  sprout: { rows: ['......##.', '.##..####', '####.###.', '.###.#...', '...##....', '....#....', '..#####..', '..#####..', '...###...'] },
-  flame: {
-    rows: ['....#....', '...##....', '...###...', '..####.#.', '.#######.', '.###o###.', '.##ooo##.', '..#ooo#..', '...###...'],
-    alt: ['...#.....', '...##....', '..###....', '..####.#.', '.#######.', '.###o###.', '.##ooo##.', '..#ooo#..', '...###...'],
-    on: 520, off: 780,
-  },
-}
-// The order icons are placed in; smaller windows show the first ones.
-const ICON_ORDER = ['camera', 'robot', 'arm', 'chart', 'terminal', 'chip', 'lamp', 'trophy', 'candles', 'flame', 'code', 'coffee', 'maple', 'gear', 'database', 'sprout'] as const
 
 const SPARKLE: Glyph = { rows: ['..#..', '..#..', '##o##', '..#..', '..#..'], alt: ['.....', '..#..', '.#o#.', '..#..', '.....'], on: 600, off: 3400 }
 const CRUMBS: Glyph[] = [
@@ -101,7 +45,7 @@ const INKS: Record<'dark' | 'light', Ink> = {
   light: { ink: '62 48 38', accent: '164 65 39', aInk: 0.6, aAccent: 0.78 },
 }
 
-type Placed = { g: Glyph; icon: boolean; c: number; r: number; w: number; h: number; phase: number; frame: string[]; dirty: boolean; snap: boolean }
+type Placed = { key?: string; g: Glyph; icon: boolean; c: number; r: number; w: number; h: number; phase: number; frame: string[]; dirty: boolean; snap: boolean }
 
 const widthOf = (g: Glyph) => Math.max(...g.rows.map(l => l.length))
 
@@ -125,7 +69,10 @@ export function PixelField() {
     if (!canvas || !ctx) return
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
     const fine = window.matchMedia('(pointer: fine)')
-    let still = motion.matches
+    // still: paused from the dock. reduce: the system asks for less motion,
+    // so pixels switch at once instead of fading.
+    let still = motionPaused()
+    let reduce = motion.matches
     let ink = INKS[document.documentElement.dataset.theme === 'light' ? 'light' : 'dark']
 
     let w = 0, h = 0, cols = 0, rows = 0, active = false
@@ -134,7 +81,7 @@ export function PixelField() {
     // accent is showing now, the pointer's warmth, and the glyph's shade.
     let want = new Uint8Array(0), inkV = new Float32Array(0), accV = new Float32Array(0), warm = new Float32Array(0), tone = new Float32Array(0)
     let leftEnd = 0, rightStart = 0
-    let hovered = -1
+    let hovered = -1, woken = -1, wakeName: string | null = null
     let raf = 0, timer = 0, lastFrame = 0
     const start = performance.now()
 
@@ -155,7 +102,7 @@ export function PixelField() {
     }
     const frameFor = (p: Placed, i: number, now: number) => {
       const g = p.g
-      if (i === hovered && (g.hover || g.alt)) return g.hover ?? g.alt!
+      if ((i === hovered || i === woken) && (g.hover || g.alt)) return g.hover ?? g.alt!
       if (!still && g.alt && g.on && g.off && (now - start + p.phase) % (g.on + g.off) < g.on) return g.alt
       return g.rows
     }
@@ -181,6 +128,7 @@ export function PixelField() {
       rightStart = Math.ceil((w / 2 + COLUMN + GAP) / PITCH)
       placed = []
       hovered = -1
+      woken = -1
       active = leftEnd >= MIN_MARGIN_CELLS
       if (!active) return
 
@@ -198,8 +146,8 @@ export function PixelField() {
         }
         return true
       }
-      const put = (g: Glyph, icon: boolean, c: number, r: number, shade: number) => {
-        const p: Placed = { g, icon, c, r, w: widthOf(g), h: g.rows.length, phase: rand() * 4000, frame: [], dirty: true, snap: false }
+      const put = (g: Glyph, icon: boolean, c: number, r: number, shade: number, key?: string) => {
+        const p: Placed = { key, g, icon, c, r, w: widthOf(g), h: g.rows.length, phase: rand() * 4000, frame: [], dirty: true, snap: false }
         for (let y = 0; y < p.h; y++) for (let x = 0; x < p.w; x++) { taken[idx(c + x, r + y)] = 1; tone[idx(c + x, r + y)] = shade }
         placed.push(p)
       }
@@ -216,7 +164,7 @@ export function PixelField() {
         for (let tries = 0; tries < 40; tries++) {
           const c = c0 + Math.floor(rand() * span)
           const r = 1 + Math.floor(((band + 0.1 + rand() * 0.8) / bands) * (rows - g.rows.length - 2))
-          if (fits(g, c, r, side, 3)) { put(g, true, c, r, 0.82 + rand() * 0.18); break }
+          if (fits(g, c, r, side, 3)) { put(g, true, c, r, 0.82 + rand() * 0.18, ICON_ORDER[k]); break }
         }
       }
       // Sparkles and crumbs in the gaps, lighter than the icons.
@@ -233,6 +181,7 @@ export function PixelField() {
           if (fits(g, c, r, side, 2)) { put(g, false, c, r, 0.5 + rand() * 0.35); break }
         }
       }
+      woken = wakeName ? placed.findIndex(p => p.key === wakeName) : -1
       update(performance.now())
     }
 
@@ -258,10 +207,12 @@ export function PixelField() {
     }
 
     /** Ease one glyph's pixels toward its frame; true if anything changed. */
-    const fadeGlyph = (p: Placed, k: number, cool: number) => {
+    const fadeGlyph = (p: Placed, k: number, cool: number, lit: boolean) => {
       let changed = false
       for (let y = 0; y < p.h; y++) for (let x = 0; x < p.w; x++) {
         const i = idx(p.c + x, p.r + y)
+        // A woken icon glows in the accent colour while it stays woken.
+        if (lit && want[i] && warm[i] < 0.75) { warm[i] = 0.9; changed = true }
         const ti = want[i] === 1 ? 1 : 0, ta = want[i] === 2 ? 1 : 0
         if (inkV[i] !== ti) { const v = inkV[i] + (ti - inkV[i]) * k; inkV[i] = Math.abs(v - ti) < 0.04 ? ti : v; changed = true }
         if (accV[i] !== ta) { const v = accV[i] + (ta - accV[i]) * k; accV[i] = Math.abs(v - ta) < 0.04 ? ta : v; changed = true }
@@ -279,11 +230,12 @@ export function PixelField() {
       raf = 0
       const dt = Math.min(64, now - (lastFrame || now - 16))
       lastFrame = now
-      const k = still ? 1 : 1 - Math.exp(-dt / FADE_MS), cool = Math.exp(-dt / 900)
+      const k = still || reduce ? 1 : 1 - Math.exp(-dt / FADE_MS), cool = Math.exp(-dt / 900)
       if (full) { ctx.clearRect(0, 0, w, h); full = false }
       let moving = false
-      for (const p of placed) {
-        if (fadeGlyph(p, p.snap ? 1 : k, cool) || p.dirty) { drawGlyph(p); p.dirty = false; moving = true }
+      for (let n = 0; n < placed.length; n++) {
+        const p = placed[n]
+        if (fadeGlyph(p, p.snap ? 1 : k, cool, n === woken && !still) || p.dirty) { drawGlyph(p); p.dirty = false; moving = true }
         p.snap = false
       }
       if (moving && !busy()) raf = requestAnimationFrame(frame)
@@ -330,11 +282,20 @@ export function PixelField() {
       }, 120)
     }
     const onVisible = () => { if (!document.hidden) kick() }
-    const onMotion = () => {
-      still = motion.matches
+    const onSystemMotion = () => { reduce = motion.matches }
+    const onPause = () => {
+      still = motionPaused()
       window.clearTimeout(timer); timer = 0
       update(performance.now())
       if (!still) timer = window.setTimeout(tick, 100)
+      kick()
+    }
+    const onWake = (e: Event) => {
+      wakeName = (e as CustomEvent<string | null>).detail
+      const next = wakeName ? placed.findIndex(p => p.key === wakeName) : -1
+      if (next === woken) return
+      woken = next
+      update(performance.now())
       kick()
     }
     const themeWatch = new MutationObserver(() => {
@@ -352,7 +313,9 @@ export function PixelField() {
     window.addEventListener('pointermove', onPointer, { passive: true })
     document.documentElement.addEventListener('pointerleave', onLeave)
     document.addEventListener('visibilitychange', onVisible)
-    motion.addEventListener('change', onMotion)
+    motion.addEventListener('change', onSystemMotion)
+    const offPause = onMotionChange(onPause)
+    window.addEventListener(WAKE_EVENT, onWake)
     return () => {
       cancelAnimationFrame(raf)
       window.clearTimeout(timer); window.clearTimeout(resizeTimer)
@@ -361,7 +324,9 @@ export function PixelField() {
       window.removeEventListener('pointermove', onPointer)
       document.documentElement.removeEventListener('pointerleave', onLeave)
       document.removeEventListener('visibilitychange', onVisible)
-      motion.removeEventListener('change', onMotion)
+      motion.removeEventListener('change', onSystemMotion)
+      offPause()
+      window.removeEventListener(WAKE_EVENT, onWake)
     }
   }, [])
 

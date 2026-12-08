@@ -1,0 +1,37 @@
+/* ⌘K menu: a warm sheet over a dimmed page. */
+.cmd-overlay { position: fixed; inset: 0; z-index: 90; background: rgb(10 7 4 / .42); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); animation: cmd-fade .14s ease both; }
+:root[data-theme="light"] .cmd-overlay { background: rgb(60 40 20 / .18); }
+.cmd { position: fixed; left: 50%; top: 14vh; z-index: 91; display: flex; flex-direction: column; width: min(600px, calc(100vw - 24px)); max-height: min(540px, 72vh); translate: -50% 0; overflow: hidden; border: 1px solid var(--glass-line, var(--line)); border-radius: 16px; background: var(--surface); box-shadow: var(--shadow), 0 0 0 1px rgb(0 0 0 / .04); outline: none; animation: cmd-in .18s cubic-bezier(.22, .8, .2, 1) both; }
+.cmd-field { display: flex; align-items: center; gap: 10px; padding: 0 14px 0 16px; border-bottom: 1px solid var(--line); color: var(--faint); }
+.cmd-input { flex: 1; min-width: 0; height: 54px; border: 0; outline: none; background: transparent; color: var(--fg); font: inherit; font-size: 16px; }
+.cmd-input::placeholder { color: var(--faint); }
+.cmd-list { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 6px; scroll-padding: 34px 0 6px; }
+.cmd-group { padding: 10px 10px 6px; color: var(--faint); font-size: 12px; font-weight: 500; letter-spacing: .02em; }
+.cmd-item { display: flex; align-items: center; gap: 12px; min-height: 40px; padding: 8px 10px; border-radius: 10px; color: var(--fg); font-size: 14.5px; cursor: pointer; user-select: none; }
+.cmd-item[data-active="true"] { background: color-mix(in srgb, var(--fg) 7%, transparent); }
+.cmd-icon { display: grid; flex: none; place-items: center; width: 24px; height: 24px; color: var(--muted); }
+.cmd-item[data-active="true"] .cmd-icon { color: var(--fg); }
+.cmd-item[data-active="true"] .px-ink { fill: var(--rec); }
+.cmd-label { flex: none; max-width: 60%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cmd-hint { flex: 1; min-width: 0; overflow: hidden; color: var(--faint); font-size: 13.5px; text-align: right; text-overflow: ellipsis; white-space: nowrap; }
+.cmd-empty { padding: 28px 12px; color: var(--muted); font-size: 14.5px; text-align: center; }
+.cmd-foot { display: flex; gap: 16px; padding: 9px 16px; border-top: 1px solid var(--line); color: var(--faint); font-size: 12px; }
+.cmd-foot-right { margin-left: auto; }
+.cmd kbd, .cmd-kbd { display: inline-grid; place-items: center; min-width: 20px; height: 20px; margin-right: 4px; padding: 0 5px; border: 1px solid var(--line-2); border-radius: 5px; color: var(--muted); font-family: var(--font-mono, ui-monospace, monospace); font-size: 11px; line-height: 1; }
+.cmd-kbd { margin: 0; }
+@keyframes cmd-fade { from { opacity: 0; } }
+@keyframes cmd-in { from { opacity: 0; transform: translateY(-6px) scale(.985); } }
+@media (max-width: 540px) {
+  .cmd { top: 10px; max-height: calc(100dvh - 90px); }
+  .cmd-hint { display: none; }
+  .cmd-label { max-width: none; }
+  .cmd-foot { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cmd, .cmd-overlay { animation: none; }
+}
+
+/* The ⌘K hint in the header (pointer devices only). */
+.op-cmd-hint { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 8px; border: 1px solid var(--line); border-radius: 8px; color: var(--muted); font-size: 12px; transition: color .15s, border-color .15s; }
+.op-cmd-hint:hover { color: var(--fg); border-color: var(--line-2); }
+@media (hover: none) { .op-cmd-hint { display: none; } }
