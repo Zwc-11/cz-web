@@ -83,6 +83,21 @@ export const projectMedia: Record<string, ProjectImage[]> = {
 // Short demo videos shown above the gallery in a case study.
 export type ProjectVideo = { src: string; webm?: string; poster: string; caption: string; source: string }
 export const projectVideos: Record<string, ProjectVideo> = {
+  agentreplay: {
+    src: 'projects/media/agentreplay-demo.mp4', webm: 'projects/media/agentreplay-demo.webm', poster: 'projects/media/agentreplay-poster.jpg',
+    caption: '31-second run of the dashboard on its bundled checkout demo: the scripted agent passes, the divergent agent clicks “Special offer” at step 14, then the replay, the root cause and the generated Playwright test.',
+    source: github('agentreplay'),
+  },
+  'quant-portfolio': {
+    src: 'projects/media/quant-demo.mp4', webm: 'projects/media/quant-demo.webm', poster: 'projects/media/quant-poster.jpg',
+    caption: '28-second tour of the submitted notebook and its saved output: the stock filter, the MPT, CAPM and Monte Carlo screens, then the 12-stock portfolio with share counts after fees.',
+    source: github('Quantitative-Portfolio-Management-Strategy'),
+  },
+  chaoswing: {
+    src: 'projects/media/chaoswing-demo.mp4', webm: 'projects/media/chaoswing-demo.webm', poster: 'projects/media/chaoswing-poster.jpg',
+    caption: '36-second run on a local server with live Polymarket data: one market URL becomes a graph of related markets; hovering previews a node and clicking locks its profile.',
+    source: github('Chaoswing'),
+  },
   kairos: {
     src: 'projects/media/kairos-demo.mp4', webm: 'projects/media/kairos-demo.webm', poster: 'projects/media/kairos-ready.jpg',
     caption: '37-second run of the app’s sample replay for keenable.ai: the site read, the market watched, a trend past 80, the video made and approved.',

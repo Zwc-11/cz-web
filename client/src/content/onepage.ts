@@ -72,7 +72,7 @@ export const projectCards: ProjectCard[] = [
   },
   {
     id: 'agentreplay', name: 'AgentReplay', date: 'Jun 2026',
-    cover: { kind: 'framed', src: 'projects/agentreplay-calendar.png', from: '#0f2a46', to: '#3f8ee0' },
+    cover: { kind: 'video', src: 'projects/media/agentreplay-cover.mp4', webm: 'projects/media/agentreplay-cover.webm', poster: 'projects/media/agentreplay-cover.jpg' },
   },
   {
     id: 'murmur', name: 'Murmur', date: 'May 2026', featured: true,
@@ -80,7 +80,7 @@ export const projectCards: ProjectCard[] = [
   },
   {
     id: 'chaoswing', name: 'ChaosWing', date: 'Mar 2026',
-    cover: { kind: 'framed', src: 'projects/chaoswing-live.png', from: '#1a1d45', to: '#5865f2' },
+    cover: { kind: 'video', src: 'projects/media/chaoswing-cover.mp4', webm: 'projects/media/chaoswing-cover.webm', poster: 'projects/media/chaoswing-cover.jpg' },
   },
   {
     id: 'autodump', name: 'AutoDump', date: 'Nov 2025', award: 'MakeCU 3rd Overall',
@@ -92,7 +92,7 @@ export const projectCards: ProjectCard[] = [
   },
   {
     id: 'quant-portfolio', name: 'Quant Portfolio', date: 'Nov 2024', award: '1st Place',
-    cover: { kind: 'framed', src: 'projects/quant-repo.png', from: '#18241c', to: '#5f8f61' },
+    cover: { kind: 'video', src: 'projects/media/quant-cover.mp4', webm: 'projects/media/quant-cover.webm', poster: 'projects/media/quant-cover.jpg' },
   },
   {
     id: 'xrsze', name: 'XRSZE', date: 'Sep 2024',
