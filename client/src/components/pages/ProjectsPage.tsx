@@ -27,7 +27,8 @@ export function ProjectsPage() {
     {more.length > 0 && <Section id="more" title="More">
       <ol className="op-rows">
         {more.map(p => <li key={p.id}>
-          <a className="op-row op-row-link op-row-plain" {...caseLink(p.id)}>
+          <a className="op-row op-row-link op-row-media" {...caseLink(p.id)}>
+            <div className="op-row-thumb"><CoverArt cover={p.cover} name={p.name} /></div>
             <span className="op-row-main">
               <span className="op-row-title">{p.name}{p.award && <span className="op-row-award"> · <span className="op-award">{p.award}</span></span>}</span>
               <span className="op-row-sub">{caseStudies[p.id].overview}</span>
